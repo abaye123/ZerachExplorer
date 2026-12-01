@@ -58,7 +58,7 @@ Every save requires Windows administrator approval. After 5 wrong passwords ther
 | Profile and permissions | Standard, read-only, controlled or custom, and every single permission |
 | Kiosk and USB drives | Full screen, exit by password only, offer to open a connected USB drive. All off by default |
 | File types | Extensions that may be opened and copied |
-| Approved folders | Folders shown on the home screen. In the controlled profile only approved locations are available |
+| Approved folders | Folders shown on the home screen. In the controlled profile only approved locations are available. Type a path or pick folders with "Browse..." |
 | Drives | Blocking additional drives |
 | Log | Days to keep and maximum size |
 | Administrator password | Changing the password |

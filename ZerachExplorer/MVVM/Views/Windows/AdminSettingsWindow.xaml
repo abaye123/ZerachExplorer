@@ -120,6 +120,7 @@
                         <Button Content="הסר נבחר" Style="{StaticResource DialogButton}" Click="RemoveDirectory_Click" />
                     </StackPanel>
                     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <Button DockPanel.Dock="Right" Content="עיון..." Style="{StaticResource DialogButton}" Margin="8,0,0,0" Click="BrowseDirectory_Click" ToolTip="בחירת תיקייה בחלון של Windows" />
                         <Button DockPanel.Dock="Right" Content="הוסף" Style="{StaticResource DialogAccentButton}" Margin="8,0,0,0" Click="AddDirectory_Click" />
                         <TextBox x:Name="TxtNewDirectory" FlowDirection="LeftToRight" />
                     </DockPanel>
