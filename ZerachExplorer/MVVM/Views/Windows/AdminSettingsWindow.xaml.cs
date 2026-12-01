@@ -174,18 +174,50 @@ public partial class AdminSettingsWindow : DialogWindow
         string? text = TxtNewDirectory.Text?.Trim();
         if (string.IsNullOrWhiteSpace(text)) return;
 
+        if (AddDirectory(text))
+        {
+            TxtNewDirectory.Clear();
+        }
+    }
+
+    private void BrowseDirectory_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new Microsoft.Win32.OpenFolderDialog
+        {
+            Title = "בחירת תיקייה מאושרת",
+            Multiselect = true,
+        };
+
+        string? typed = TxtNewDirectory.Text?.Trim();
+        if (!string.IsNullOrWhiteSpace(typed) && Directory.Exists(typed))
+        {
+            dialog.InitialDirectory = typed;
+        }
+
+        if (dialog.ShowDialog(this) != true) return;
+
+        foreach (string folder in dialog.FolderNames)
+        {
+            AddDirectory(folder);
+        }
+        TxtNewDirectory.Clear();
+    }
+
+    private bool AddDirectory(string path)
+    {
         try
         {
-            string full = Path.GetFullPath(text);
+            string full = Path.GetFullPath(path);
             if (!directories.Contains(full))
             {
                 directories.Add(full);
-                TxtNewDirectory.Clear();
             }
+            return true;
         }
         catch (Exception ex)
         {
             MessageDialog.Show(this, $"נתיב לא חוקי: {ex.Message}", "תיקיות מאושרות", MessageKind.Warning);
+            return false;
         }
     }
 

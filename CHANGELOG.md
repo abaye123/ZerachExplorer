@@ -2,6 +2,11 @@
 
 All notable changes to ZerachExplorer will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- A browse button in the approved folders tab opens the Windows folder picker (#21).
+
 ## [2.0.0] - First release since 1.4.0
 
 Versions 1.5.0 to 1.7.0 below were development stages by [Amlaach](https://github.com/Amlaach) and were not released separately. Where they differ from this section, this section describes the released behavior.
